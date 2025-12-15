@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>why.u</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. CORE VARIABLES & SETUP --- */
+        :root {
+            --bg-dark: #0f1115;
+            --glass-bg: rgba(20, 23, 28, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --accent-blue: #60a5fa; 
+            --accent-red: #f87171;  
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- 2. BREATHING BACKGROUND --- */
+        .breathing-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0%, rgba(15,17,21,1) 70%);
+            z-index: -2;
+            animation: breathe 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.15); opacity: 0.9; }
+        }
+
+        /* --- 3. NAVIGATION (Updated for 'yu' on Left) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            /* Glass bar across the top */
+            background: rgba(15, 15, 15, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 15px 40px;
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between; /* Pushes Logo left, Links right */
+            align-items: center;
+        }
+
+        /* The Logo styling */
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+        
+        .nav-cta {
+            background: white;
+            color: black;
+        }
+        .nav-cta:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+
+        /* --- 4. HERO SECTION --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            margin-top: 60px; /* Offset for fixed nav */
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            background: linear-gradient(to bottom, #ffffff, #888888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .action-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .big-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            padding: 35px 50px;
+            border-radius: 24px;
+            text-decoration: none;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            flex: 1 1 280px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .big-btn:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        /* --- 5. SECTIONS --- */
+        .section-container {
+            padding: 120px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .pricing-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 40px;
+            flex: 1 1 300px;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            min-height: 400px;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .card-header { margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
+        .card-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 5px; color: #fff; }
+        .card-price-r { font-size: 2rem; font-weight: 800; color: var(--accent-blue); }
+        .card-price-usd { font-size: 1.1rem; color: var(--text-muted); font-weight: 400; margin-bottom: 10px; }
+        .card-desc { font-size: 1rem; color: #ccc; line-height: 1.6; }
+
+        .highlight-border { border: 1px solid rgba(96, 165, 250, 0.5); background: rgba(30, 34, 45, 0.8); }
+
+        .asap-badge {
+            margin-top: 50px;
+            width: 100%;
+            background: linear-gradient(90deg, rgba(248,113,113,0.1), transparent);
+            border-left: 4px solid var(--accent-red);
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .asap-left h3 { color: var(--accent-red); font-size: 1.5rem; margin-bottom: 5px; }
+        .asap-price { font-size: 1.5rem; font-weight: 800; color: white; }
+
+        /* --- 6. WHAT I DO --- */
+        .do-dont-wrapper {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .info-col {
+            flex: 1;
+            min-width: 320px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 50px;
+            border-radius: 24px;
+        }
+
+        .col-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .check-list li {
+            list-style: none;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            color: #d1d5db;
+            line-height: 1.5;
+        }
+        .icon { font-weight: 900; font-size: 1.3rem; margin-top: -3px; }
+        .do-theme { color: var(--accent-blue); }
+        .dont-theme { color: var(--accent-red); }
+
+        /* --- 7. CONTACT --- */
+        .contact-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            flex: 1 1 300px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-btn:hover { background: white; color: black; transform: translateY(-5px); }
+        .discord-btn:hover { background: #5865F2; color: white; }
+        .contact-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .contact-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; opacity: 0.7; }
+        .contact-value { font-size: 1.4rem; font-weight: 800; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .do-dont-wrapper { flex-direction: column; }
+            .asap-badge { flex-direction: column; text-align: center; }
+            nav { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="breathing-bg"></div>
+
+    <nav>
+        <a href="#" class="nav-logo">yu</a>
+        
+        <div class="nav-links">
+            <a href="#pricing" class="nav-btn">Pricing</a>
+            <a href="#info" class="nav-btn">Info</a>
+            <a href="#contact" class="nav-btn nav-cta">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>IMPACT FRAME<br>SPECIALIST</h1>
+        <p>High-End Visual Impact Synchronization & Effects</p>
+        
+        <div class="action-grid">
+            <a href="#pricing" class="big-btn">Pricing & Packages</a>
+            <a href="#info" class="big-btn">My Services</a>
+            <a href="#contact" class="big-btn">Get In Touch</a>
+        </div>
+    </section>
+
+    <section id="pricing" class="section-container">
+        <h2 class="section-title">Pricing & Packages</h2>
+
+        <div class="pricing-grid">
+            
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title">Basic Impact</div>
+                    <div class="card-desc">Contrast Flip Only</div>
+                </div>
+                <div class="card-price-r">1,000 R$</div>
+                <div class="card-price-usd">$10 USD</div>
+                <p class="card-desc" style="margin-top: 20px;">
+                    Includes 2 frames. Best for quick punches or flashes. Simple black/white inversion.
+                </p>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title">Advanced Detail</div>
+                    <div class="card-desc">Complex Visuals</div>
+                </div>
+                <div class="card-price-r">2,500 R$</div>
+                <div class="card-price-usd">$15 USD</div>
+                <p class="card-desc" style="margin-top: 20px;">
+                    Includes 2 frames. Detailed adjustments (e.g., X-ray bones, distortion, heavy stylization).
+                </p>
+            </div>
+
+            <div class="glass-card highlight-border">
+                <div class="card-header">
+                    <div class="card-title">✨ Premium Flow</div>
+                    <div class="card-desc">10+ Second Cutscene</div>
+                </div>
+                <div class="card-price-r">12,500 R$</div>
+                <div class="card-price-usd">USD N/A</div>
+                <p class="card-desc" style="margin-top: 20px;">
+                    Guaranteed 10 Advanced Impact Frames. Full pacing and flow control. Unlimited revisions.
+                </p>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title">Custom Segment</div>
+                    <div class="card-desc">3+ Frames / Complex</div>
+                </div>
+                <div class="card-price-r" style="font-size: 1.5rem;">Discussed</div>
+                <div class="card-price-usd">Individually</div>
+                <p class="card-desc" style="margin-top: 20px;">
+                    For specific sequences that don't fit the standard packages. Pricing based on frame count.
+                </p>
+            </div>
+        </div>
+
+        <div class="asap-badge">
+            <div class="asap-left">
+                <h3>🚀 ASAP Request Fee</h3>
+                <p style="color: #ccc;">Guarantees 1-2 day turnaround time. Includes unlimited revisions.</p>
+            </div>
+            <div class="asap-price">+ 3,000 R$</div>
+        </div>
+    </section>
+
+    <section id="info" class="section-container">
+        <div class="do-dont-wrapper">
+            <div class="info-col">
+                <div class="col-title do-theme">
+                    <span>What I Do</span>
+                </div>
+                <ul class="check-list">
+                    <li><span class="icon do-theme">✓</span> 2D/3D Impact Synchronization</li>
+                    <li><span class="icon do-theme">✓</span> Advanced Visual Detail Enhancement</li>
+                    <li><span class="icon do-theme">✓</span> Custom Frame Pacing & Rhythm</li>
+                    <li><span class="icon do-theme">✓</span> Stylized Cutscene Direction</li>
+                </ul>
+            </div>
+
+            <div class="info-col">
+                <div class="col-title dont-theme">
+                    <span>What I Don't Do</span>
+                </div>
+                <ul class="check-list">
+                    <li><span class="icon dont-theme">✗</span> Long-term Full Game Development</li>
+                    <li><span class="icon dont-theme">✗</span> 3D Modeling or Mesh Creation</li>
+                    <li><span class="icon dont-theme">✗</span> Working without references</li>
+                    <li><span class="icon dont-theme">✗</span> Unpaid "Exposure" Work</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-container">
+        <h2 class="section-title">How To Reach Me</h2>
+        
+        <div class="contact-grid">
+            <a href="mailto:sam2flowy@gmail.com" class="contact-btn">
+                <div class="contact-icon">&#9993;</div>
+                <div class="contact-label">Send an Email</div>
+                <div class="contact-value">sam2flowy@gmail.com</div>
+            </a>
+
+            <a href="https://discord.com/app" target="_blank" class="contact-btn discord-btn">
+                <div class="contact-icon">&#128483;</div>
+                <div class="contact-label">Add on Discord</div>
+                <div class="contact-value">stwoy.</div>
+            </a>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 60px; color: #555;">
+        &copy; 2025 yu. All rights reserved.
+    </footer>
+
+</body>
+</html>
